@@ -201,6 +201,11 @@ find_package(pybind11 ${pybind11_min_version} QUIET)
 
 if(NOT pybind11_FOUND)
     add_subdirectory(thirdparty/pybind11 EXCLUDE_FROM_ALL)
+elseif(NOT EXISTS "/include" AND EXISTS "/usr/include")
+    set_target_properties (
+        pybind11::pybind11_headers PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+    )
 endif()
 
 add_subdirectory(src/pyopenvino)
